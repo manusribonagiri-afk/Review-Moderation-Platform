@@ -1,54 +1,50 @@
 package com.project.reviewmoderation.controller;
 
+
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.project.reviewmoderation.dto.Dto.ReviewRequest;
-import com.project.reviewmoderation.dto.Dto.ReviewResponse;
-import com.project.reviewmoderation.model.ReviewStatus;
+import com.project.reviewmoderation.dto.ReviewRequest;
+import com.project.reviewmoderation.model.Review;
+import com.project.reviewmoderation.model.User;
+import com.project.reviewmoderation.repository.UserRepository;
 import com.project.reviewmoderation.service.ReviewService;
 
 import jakarta.validation.Valid;
 
-@RequestMapping("/api")
 @RestController
+@RequestMapping("/api/reviews")
 public class ReviewController {
-    private final ReviewService service;
+    private final ReviewService reviewService;
+    private final UserRepository users;
+    public ReviewController(ReviewService reviewService, UserRepository users) {
+        this.reviewService = reviewService;
+        this.users = users;
+    }
 
-    public ReviewController(ReviewService service) { this.service = service; }
-
-    // ---- USER ----
-    @PostMapping("/reviews")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReviewResponse submit(@Valid @RequestBody ReviewRequest req, Authentication a) {
-        return service.submit(a.getName(), req);
+    public Review submit(@Valid @RequestBody ReviewRequest request, Authentication authentication) {
+        User user = currentUser(authentication);
+        return reviewService.submit(user, request);
     }
 
-    @GetMapping("/reviews/my")
-    public List<ReviewResponse> mine(Authentication a) { return service.myReviews(a.getName()); }
-
-    // ---- MODERATOR ----
-    @GetMapping("/moderator/reviews")
-    public List<ReviewResponse> all(@RequestParam(required = false) String status) { return service.all(status); }
-
-    @PatchMapping("/moderator/reviews/{id}/approve")
-    public ReviewResponse approve(@PathVariable String id, Authentication a) {
-        return service.moderate(id, ReviewStatus.APPROVED, a.getName());
+    @GetMapping("/mine")
+    public List<Review> mine(Authentication authentication) {
+        return reviewService.mine(currentUser(authentication).getId());
     }
 
-    @PatchMapping("/moderator/reviews/{id}/reject")
-    public ReviewResponse reject(@PathVariable String id, Authentication a) {
-        return service.moderate(id, ReviewStatus.REJECTED, a.getName());
+    private User currentUser(Authentication authentication) {
+        return users.findById(authentication.getName())
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                HttpStatus.UNAUTHORIZED, "User no longer exists"));
     }
 }

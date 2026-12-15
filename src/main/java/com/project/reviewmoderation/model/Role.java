@@ -1,4 +1,6 @@
 package com.project.reviewmoderation.model;
 
-
-public enum Role { USER, MODERATOR }
+public enum Role {
+    USER,
+    MODERATOR
+}
