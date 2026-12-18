@@ -1,10 +1,10 @@
-# Review Moderation Platform
-
-Full-stack FSD-04 assignment implementation.
+# REVIEW MODERATION PLATFORM [FSD-04]
 A full-stack application where users can submit reviews and moderators can approve or reject them.
+The Review Moderation Platform is a full-stack web application developed using React and Spring Boot. It allows users to register, log in, and submit reviews securely.
+Moderators can view submitted reviews and approve or reject them. It uses MongoDB for data storage and JWT authentication for secure access.
 
 
-## Tech Stack
+## Technology
 - **Frontend:** React, Vite, Axios
 - **Backend:** Java, Spring Boot, Maven, Spring Data MongoDB
 - **Database:** MongoDB
