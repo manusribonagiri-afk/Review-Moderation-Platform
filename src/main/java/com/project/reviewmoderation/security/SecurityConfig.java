@@ -56,6 +56,16 @@ public class SecurityConfig {
         "/v3/api-docs/**"
     ).permitAll()
                 .requestMatchers("/api/auth/**", "/error").permitAll()
+                .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/auth/csrf",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/error",
+                                "/")
+                        .permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/reviews").hasRole("USER")
                 .requestMatchers(HttpMethod.GET, "/api/reviews/mine").hasRole("USER")
                 .requestMatchers("/api/moderator/**").hasRole("MODERATOR")
