@@ -66,6 +66,7 @@ public class SecurityConfig {
                                 "/error",
                                 "/")
                         .permitAll()
+                .requestMatchers("/", "/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/reviews").hasRole("USER")
                 .requestMatchers(HttpMethod.GET, "/api/reviews/mine").hasRole("USER")
                 .requestMatchers("/api/moderator/**").hasRole("MODERATOR")
