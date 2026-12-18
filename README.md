@@ -33,9 +33,9 @@ Public registration always creates USER accounts. A moderator account is provisi
 
 ## Live Demo
 
-- **Frontend:** YOUR_FRONTEND_URL
-- **Backend:** YOUR_BACKEND_URL
-- **API Documentation:** YOUR_BACKEND_URL/swagger-ui/index.html
+- **Frontend:** https://review-moderation-platform-frontend-mu.vercel.app
+- **Backend:** https://review-moderation-platform.onrender.com
+- **API Documentation:** https://review-moderation-platform.onrender.com/swagger-ui/index.html
 
 ## Features
 - User registration and login
